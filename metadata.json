@@ -1,0 +1,6 @@
+{
+  "name": "S.D. Amatech Driving School",
+  "description": "Practical manual driving lessons, home service coaching, corporate seminars, and FRSC licence certification in Rumuagholu, Port Harcourt, Rivers State.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

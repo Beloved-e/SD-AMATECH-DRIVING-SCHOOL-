@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette derived directly from the S.D. Amatech training vehicle */
+  --color-maroon-950: #290B10;
+  --color-maroon-900: #4A151D;
+  --color-maroon-800: #611C26;
+  --color-maroon-700: #74222D;
+  --color-maroon-600: #8B2B38;
+  --color-maroon-100: #F4E8EA;
+  --color-maroon-50: #FAF3F4;
+
+  /* Neutral architectural canvas & hairline tones */
+  --color-canvas: #FAF9F7;
+  --color-surface: #F2EFEA;
+  --color-surface-strong: #E7E2DB;
+  --color-ink: #1C1718;
+  --color-ink-muted: #5C5254;
+  --color-ink-subtle: #786D6F;
+  --color-hairline: #E0D9D2;
+
+  /* Indicator amber accent used sparingly for highlights */
+  --color-amber-signal: #C88A2E;
+
+  /* Typography pairing */
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-maroon-700);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
