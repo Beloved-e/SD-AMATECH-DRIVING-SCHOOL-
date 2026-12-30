@@ -1,9 +1,12 @@
 export const SCHOOL_INFO = {
   name: 'S.D. AMATECH DRIVING SCHOOL',
   shortName: 'S.D. AMATECH',
+  accreditation: 'A Federal Government Approved Driving School',
   address: 'Jesus Plaza, by Deeper Life Junction, Rumuagholu, Port Harcourt, Rivers State, Nigeria',
   shortAddress: 'Jesus Plaza, Deeper Life Junction, Rumuagholu',
   cityState: 'Port Harcourt, Rivers State',
+  openingDays: 'Monday to Friday',
+  openingHours: '9:00 AM to 5:00 PM',
   email: 'sdamatechandco@gmail.com',
   phones: [
     {display: '0802 578 9274', raw: '08025789274', intl: '2348025789274'},
@@ -20,6 +23,45 @@ export const SCHOOL_INFO = {
     priceSheetPhoto: '/assets/aistudio/IMG-20261227-WA0056_d760858f.jpg',
   },
 } as const;
+
+export const OFFICIAL_SERVICES = [
+  {
+    number: '01',
+    title: 'We Train Drivers',
+    description: 'Practical manual car lessons from 1 to 5 weeks (5 to 25 learning days).',
+    targetId: 'four-weeks',
+  },
+  {
+    number: '02',
+    title: "Facilitating of Driver's Licence",
+    description: 'Guidance and FRSC certificate registration for students and external candidates.',
+    targetId: 'licence-services',
+  },
+  {
+    number: '03',
+    title: "Renewal of Driver's Licence",
+    description: 'Straightforward assistance to renew expired or expiring Nigerian driver’s licences.',
+    targetId: 'licence-renewal',
+  },
+  {
+    number: '04',
+    title: 'Renewal of Vehicle Particulars',
+    description: 'Help processing and renewing essential roadworthiness and vehicle documentation.',
+    targetId: 'vehicle-particulars',
+  },
+  {
+    number: '05',
+    title: 'Home Services Coaching',
+    description: 'Two weeks of private doorstep driving lessons using your car or the school car.',
+    targetId: 'home-school-car',
+  },
+  {
+    number: '06',
+    title: 'Corporate Seminar for Organizations',
+    description: 'Two-hour road safety and defensive driving workshops for staff and fleet teams.',
+    targetId: 'corporate-seminar',
+  },
+] as const;
 
 export type PriceCategory = 'all' | 'training' | 'documents' | 'special';
 

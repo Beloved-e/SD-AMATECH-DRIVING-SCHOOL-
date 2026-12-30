@@ -1,6 +1,6 @@
 {
   "name": "S.D. Amatech Driving School",
-  "description": "Practical manual driving lessons, home service coaching, corporate seminars, and FRSC licence certification in Rumuagholu, Port Harcourt, Rivers State.",
+  "description": "A Federal Government Approved driving school in Rumuagholu, Port Harcourt. Driver training, driver's licence facilitation and renewal, vehicle particulars renewal, home service coaching, and corporate seminars. Open Mon–Fri, 9am–5pm.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

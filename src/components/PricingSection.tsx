@@ -57,8 +57,13 @@ export function PricingSection({
               className="font-display mt-2 font-bold tracking-tight text-[#1C1718] leading-[1.06]"
               style={{fontSize: 'clamp(2rem, 3.6vw, 3rem)'}}
             >
-              Transparent tuition and licensing fees.
+              Below is our price list.
             </h2>
+            <p className="mt-2 text-sm text-[#5C5254]">
+              Call <span className="font-mono-num font-medium text-[#1C1718]">0802 578 9274</span>{' '}
+              or <span className="font-mono-num font-medium text-[#1C1718]">0806 835 0942</span> for
+              current driver’s licence renewal and vehicle particulars renewal fees.
+            </p>
           </div>
 
           <button

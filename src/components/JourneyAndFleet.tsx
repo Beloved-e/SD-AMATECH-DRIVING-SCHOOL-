@@ -43,6 +43,9 @@ export function JourneyAndFleet() {
                 <div>
                   <p className="text-sm font-semibold text-[#1C1718]">Training Location</p>
                   <p className="mt-0.5 text-sm text-[#5C5254]">{SCHOOL_INFO.address}</p>
+                  <p className="mt-1 text-xs font-medium text-[#74222D]">
+                    {SCHOOL_INFO.openingDays} · {SCHOOL_INFO.openingHours}
+                  </p>
                 </div>
               </div>
               <a

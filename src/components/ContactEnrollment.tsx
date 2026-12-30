@@ -1,5 +1,5 @@
-import {useState, type FormEvent} from 'react';
-import {Check, Copy, Mail, MapPin, MessageSquare, Phone} from 'lucide-react';
+import {useEffect, useState, type FormEvent} from 'react';
+import {Check, Clock, Copy, Mail, MapPin, MessageSquare, Phone} from 'lucide-react';
 import {PRICE_LIST, SCHOOL_INFO, formatNaira} from '../data/schoolData';
 
 interface ContactEnrollmentProps {
@@ -7,6 +7,7 @@ interface ContactEnrollmentProps {
   includeRegistration: boolean;
   selectedAddonIds: string[];
   estimatedTotal: number;
+  serviceInquiryNote?: string;
 }
 
 interface SavedSubmission {
@@ -30,6 +31,7 @@ export function ContactEnrollment({
   includeRegistration,
   selectedAddonIds,
   estimatedTotal,
+  serviceInquiryNote,
 }: ContactEnrollmentProps) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -37,6 +39,12 @@ export function ContactEnrollment({
   const [startDate, setStartDate] = useState('');
   const [schedule, setSchedule] = useState(SCHEDULES[0]);
   const [notes, setNotes] = useState('');
+
+  useEffect(() => {
+    if (serviceInquiryNote) {
+      setNotes(`Inquiry regarding: ${serviceInquiryNote}`);
+    }
+  }, [serviceInquiryNote]);
   const [errors, setErrors] = useState<{fullName?: string; phone?: string; email?: string}>({});
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<SavedSubmission | null>(() => {
@@ -227,6 +235,17 @@ export function ContactEnrollment({
                     <Copy className="h-3.5 w-3.5" />
                   )}
                 </button>
+              </div>
+
+              {/* Operating Hours */}
+              <div className="flex items-start gap-3 py-4">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#74222D]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold text-[#5C5254]">Opening Days & Time</p>
+                  <p className="mt-0.5 text-sm font-medium text-[#1C1718]">
+                    {SCHOOL_INFO.openingDays} · {SCHOOL_INFO.openingHours}
+                  </p>
+                </div>
               </div>
 
               {/* Phone Numbers */}

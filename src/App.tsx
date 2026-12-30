@@ -67,6 +67,7 @@ export default function App() {
   });
 
   const [priceSheetOpen, setPriceSheetOpen] = useState(false);
+  const [serviceInquiryNote, setServiceInquiryNote] = useState<string>('');
 
   useEffect(() => {
     try {
@@ -132,6 +133,16 @@ export default function App() {
     scrollToSection('pricing');
   };
 
+  const handleInquireService = (serviceLabel: string) => {
+    setServiceInquiryNote(serviceLabel);
+    setPlan((prev) => ({
+      ...prev,
+      selectedBaseId: 'external-only',
+      includeRegistration: false,
+    }));
+    scrollToSection('contact');
+  };
+
   return (
     <div className="min-h-screen bg-[#FAF9F7] text-[#1C1718]">
       <Header onEnrollClick={() => scrollToSection('contact')} />
@@ -145,6 +156,7 @@ export default function App() {
         <Programs
           selectedBaseId={plan.selectedBaseId}
           onSelectCourseAndScroll={handleSelectCourseAndScroll}
+          onInquireService={handleInquireService}
         />
 
         <PricingSection
@@ -168,6 +180,7 @@ export default function App() {
           includeRegistration={plan.includeRegistration}
           selectedAddonIds={plan.selectedAddonIds}
           estimatedTotal={estimatedTotal}
+          serviceInquiryNote={serviceInquiryNote}
         />
       </main>
 

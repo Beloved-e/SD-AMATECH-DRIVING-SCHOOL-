@@ -14,8 +14,11 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#C6BBAE]">
-              Practical manual driving lessons, private home service coaching, corporate seminars,
-              and FRSC licence certification in Port Harcourt.
+              {SCHOOL_INFO.accreditation}. Driver training, licence facilitation and renewals,
+              vehicle particulars renewal, home services coaching, and corporate seminars.
+            </p>
+            <p className="mt-2.5 text-xs font-medium text-[#EAE4DE]">
+              Open {SCHOOL_INFO.openingDays} · {SCHOOL_INFO.openingHours}
             </p>
           </div>
 

@@ -29,19 +29,20 @@ export function Hero({onViewPricing, onStartEnrollment}: HeroProps) {
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
               <p className="mb-4 text-sm font-medium text-[#74222D]">
-                Rumuagholu, Port Harcourt · Rivers State
+                {SCHOOL_INFO.accreditation} · {SCHOOL_INFO.cityState}
               </p>
 
               <h1
                 className="font-display font-bold tracking-tight text-[#1C1718] leading-[1.02]"
                 style={{fontSize: 'clamp(2.75rem, 5vw, 4.35rem)'}}
               >
-                Learn to drive with calm, road-ready confidence.
+                {SCHOOL_INFO.name}
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5C5254] sm:text-lg">
-                Structured manual car lessons, two-week home service coaching, corporate safety
-                seminars, and FRSC licence registration at Jesus Plaza, by Deeper Life Junction.
+                Driver training, driver’s licence facilitation and renewal, renewal of vehicle
+                particulars, home services coaching, and corporate seminars—at Jesus Plaza, by
+                Deeper Life Junction, Rumuagholu.
               </p>
             </div>
 
@@ -143,22 +144,28 @@ export function Hero({onViewPricing, onStartEnrollment}: HeroProps) {
         {/* Full-width 4-column summary strip */}
         <div className="mt-10 grid grid-cols-2 divide-y divide-[#E0D9D2] rounded-lg border border-[#E0D9D2] bg-[#F2EFEA] sm:mt-12 md:grid-cols-4 md:divide-x md:divide-y-0">
           <div className="p-5 sm:p-6">
+            <p className="text-xs font-medium text-[#5C5254]">Opening Days</p>
+            <p className="mt-1.5 text-lg font-semibold text-[#1C1718] sm:text-xl">
+              {SCHOOL_INFO.openingDays}
+            </p>
+          </div>
+          <div className="p-5 sm:p-6">
+            <p className="text-xs font-medium text-[#5C5254]">Time of Operation</p>
+            <p className="font-mono-num mt-1.5 text-lg font-semibold text-[#1C1718] sm:text-xl">
+              9am – 5pm
+            </p>
+          </div>
+          <div className="p-5 sm:p-6">
             <p className="text-xs font-medium text-[#5C5254]">Registration Fee</p>
-            <p className="font-mono-num mt-1.5 text-xl font-semibold text-[#1C1718]">
+            <p className="font-mono-num mt-1.5 text-lg font-semibold text-[#1C1718] sm:text-xl">
               {formatNairaCompact(SCHOOL_INFO.registrationFee)}
             </p>
           </div>
           <div className="p-5 sm:p-6">
-            <p className="text-xs font-medium text-[#5C5254]">Course Duration</p>
-            <p className="mt-1.5 text-xl font-semibold text-[#1C1718]">1 to 5 Weeks</p>
-          </div>
-          <div className="p-5 sm:p-6">
-            <p className="text-xs font-medium text-[#5C5254]">Home Service</p>
-            <p className="mt-1.5 text-xl font-semibold text-[#1C1718]">2 Weeks Private</p>
-          </div>
-          <div className="p-5 sm:p-6">
-            <p className="text-xs font-medium text-[#5C5254]">Certification</p>
-            <p className="mt-1.5 text-xl font-semibold text-[#1C1718]">FRSC Licence Prep</p>
+            <p className="text-xs font-medium text-[#5C5254]">Status</p>
+            <p className="mt-1.5 text-lg font-semibold text-[#1C1718] sm:text-xl">
+              FG Approved School
+            </p>
           </div>
         </div>
       </div>
