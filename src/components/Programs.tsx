@@ -12,7 +12,7 @@ const MANUAL_TRACKS = PRICE_LIST.filter(
 
 export function Programs({selectedBaseId, onSelectCourseAndScroll}: ProgramsProps) {
   return (
-    <section id="programs" className="border-b border-[#E0D9D2] bg-[#FAF9F7] py-16 sm:py-20 lg:py-24">
+    <section id="programs" className="scroll-mt-20 border-b border-[#E0D9D2] bg-[#FAF9F7] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#E0D9D2] pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">

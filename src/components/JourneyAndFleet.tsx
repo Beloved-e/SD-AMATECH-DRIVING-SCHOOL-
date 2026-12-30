@@ -3,7 +3,7 @@ import {ENROLLMENT_STEPS, SCHOOL_INFO} from '../data/schoolData';
 
 export function JourneyAndFleet() {
   return (
-    <section id="licensing" className="border-b border-[#E0D9D2] bg-[#FAF9F7] py-16 sm:py-20 lg:py-24">
+    <section id="licensing" className="scroll-mt-20 border-b border-[#E0D9D2] bg-[#FAF9F7] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-6">

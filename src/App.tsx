@@ -28,24 +28,38 @@ function scrollToSection(id: string) {
   if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
+const VALID_BASE_IDS = new Set([
+  ...PRICE_LIST.filter((i) => i.selectableAsBase).map((i) => i.id),
+  'external-only',
+]);
+const VALID_ADDON_IDS = new Set(PRICE_LIST.filter((i) => i.selectableAsAddon).map((i) => i.id));
+
 export default function App() {
   const [plan, setPlan] = useState<PlanState>(() => {
     try {
       const raw = localStorage.getItem(PLAN_STORAGE_KEY);
       if (!raw) return DEFAULT_PLAN;
       const parsed = JSON.parse(raw) as Partial<PlanState>;
+      const validBase =
+        typeof parsed.selectedBaseId === 'string' && VALID_BASE_IDS.has(parsed.selectedBaseId)
+          ? parsed.selectedBaseId
+          : DEFAULT_PLAN.selectedBaseId;
+      const validAddons = Array.isArray(parsed.selectedAddonIds)
+        ? parsed.selectedAddonIds.filter(
+            (v): v is string => typeof v === 'string' && VALID_ADDON_IDS.has(v),
+          )
+        : DEFAULT_PLAN.selectedAddonIds;
+      const dedupedAddons =
+        validAddons.includes('frsc-student') && validAddons.includes('frsc-external')
+          ? validAddons.filter((id) => id !== 'frsc-external')
+          : validAddons;
       return {
-        selectedBaseId:
-          typeof parsed.selectedBaseId === 'string'
-            ? parsed.selectedBaseId
-            : DEFAULT_PLAN.selectedBaseId,
+        selectedBaseId: validBase,
         includeRegistration:
           typeof parsed.includeRegistration === 'boolean'
             ? parsed.includeRegistration
             : DEFAULT_PLAN.includeRegistration,
-        selectedAddonIds: Array.isArray(parsed.selectedAddonIds)
-          ? parsed.selectedAddonIds.filter((v): v is string => typeof v === 'string')
-          : DEFAULT_PLAN.selectedAddonIds,
+        selectedAddonIds: dedupedAddons,
       };
     } catch {
       return DEFAULT_PLAN;
@@ -75,21 +89,40 @@ export default function App() {
   }, [plan]);
 
   const handleBaseChange = (id: string) => {
-    setPlan((prev) => ({
-      ...prev,
-      selectedBaseId: id,
-      includeRegistration: id === 'corporate-seminar' || id === 'external-only' ? false : prev.includeRegistration,
-    }));
+    setPlan((prev) => {
+      const wasNonStudent =
+        prev.selectedBaseId === 'corporate-seminar' || prev.selectedBaseId === 'external-only';
+      const isNonStudent = id === 'corporate-seminar' || id === 'external-only';
+      return {
+        ...prev,
+        selectedBaseId: id,
+        includeRegistration: isNonStudent
+          ? false
+          : wasNonStudent
+            ? true
+            : prev.includeRegistration,
+      };
+    });
   };
 
   const handleAddonToggle = (id: string) => {
     setPlan((prev) => {
       const exists = prev.selectedAddonIds.includes(id);
+      if (exists) {
+        return {
+          ...prev,
+          selectedAddonIds: prev.selectedAddonIds.filter((item) => item !== id),
+        };
+      }
+      // FRSC student and external registrations are mutually exclusive
+      const mutuallyExclusive =
+        id === 'frsc-student' ? 'frsc-external' : id === 'frsc-external' ? 'frsc-student' : null;
+      const baseList = mutuallyExclusive
+        ? prev.selectedAddonIds.filter((item) => item !== mutuallyExclusive)
+        : prev.selectedAddonIds;
       return {
         ...prev,
-        selectedAddonIds: exists
-          ? prev.selectedAddonIds.filter((item) => item !== id)
-          : [...prev.selectedAddonIds, id],
+        selectedAddonIds: [...baseList, id],
       };
     });
   };

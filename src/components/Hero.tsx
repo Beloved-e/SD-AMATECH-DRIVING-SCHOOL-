@@ -9,18 +9,16 @@ interface HeroProps {
 
 export function Hero({onViewPricing, onStartEnrollment}: HeroProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
   const togglePlayback = () => {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
-      el.play().catch(() => {});
-      setIsPlaying(true);
+      el.play().catch(() => setIsPlaying(false));
     } else {
       el.pause();
-      setIsPlaying(false);
     }
   };
 
@@ -92,16 +90,21 @@ export function Hero({onViewPricing, onStartEnrollment}: HeroProps) {
             {!videoFailed ? (
               <video
                 ref={videoRef}
-                src={SCHOOL_INFO.assets.carVideo}
                 poster={SCHOOL_INFO.assets.carPoster}
                 autoPlay
                 muted
                 loop
                 playsInline
+                preload="metadata"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
                 onError={() => setVideoFailed(true)}
                 className="h-full w-full object-cover"
                 aria-label="S.D. Amatech Driving School branded maroon manual training vehicle"
-              />
+              >
+                <source src={SCHOOL_INFO.assets.carVideoOptimized} type="video/mp4" />
+                <source src={SCHOOL_INFO.assets.carVideo} type="video/mp4" />
+              </video>
             ) : (
               <img
                 src={SCHOOL_INFO.assets.carPoster}

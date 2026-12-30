@@ -14,9 +14,9 @@ export const SCHOOL_INFO = {
   mapsQueryUrl:
     'https://www.google.com/maps/search/?api=1&query=Jesus+Plaza+Deeper+Life+Junction+Rumuagholu+Port+Harcourt+Rivers+State+Nigeria',
   assets: {
+    carVideoOptimized: '/assets/car-showcase.mp4',
     carVideo: '/assets/aistudio/VID_20261106_074353_369a5b30.mp4',
     carPoster: '/assets/car-branding.jpg',
-    carDetail: '/assets/car-poster.jpg',
     priceSheetPhoto: '/assets/aistudio/IMG-20261227-WA0056_d760858f.jpg',
   },
 } as const;

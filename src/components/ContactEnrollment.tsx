@@ -59,11 +59,50 @@ export function ContactEnrollment({
 
   const handleCopy = async (value: string, key: string) => {
     try {
-      await navigator.clipboard.writeText(value);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = value;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
       setCopiedField(key);
       setTimeout(() => setCopiedField(null), 2000);
     } catch {
       setCopiedField(null);
+    }
+  };
+
+  const handleEditSubmitted = () => {
+    if (submitted) {
+      setFullName(submitted.fullName);
+      setPhone(submitted.phone);
+      setEmail(submitted.email);
+      setStartDate(submitted.startDate);
+      setSchedule(submitted.schedule);
+      setNotes(submitted.notes);
+    }
+    setSubmitted(null);
+  };
+
+  const handleStartNew = () => {
+    setFullName('');
+    setPhone('');
+    setEmail('');
+    setStartDate('');
+    setSchedule(SCHEDULES[0]);
+    setNotes('');
+    setErrors({});
+    setSubmitted(null);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
     }
   };
 
@@ -139,7 +178,7 @@ export function ContactEnrollment({
     : `mailto:${SCHOOL_INFO.email}`;
 
   return (
-    <section id="contact" className="bg-[#FAF9F7] py-16 sm:py-20 lg:py-24">
+    <section id="contact" className="scroll-mt-20 bg-[#FAF9F7] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left: Official Contact Details */}
@@ -356,13 +395,22 @@ export function ContactEnrollment({
                     </a>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(null)}
-                    className="mt-4 text-xs font-medium text-[#5C5254] underline underline-offset-4 transition-colors hover:text-[#1C1718]"
-                  >
-                    Edit details or start a new registration
-                  </button>
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={handleEditSubmitted}
+                      className="text-xs font-medium text-[#5C5254] underline underline-offset-4 transition-colors hover:text-[#1C1718]"
+                    >
+                      Edit details
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleStartNew}
+                      className="text-xs font-medium text-[#74222D] underline underline-offset-4 transition-colors hover:text-[#4A151D]"
+                    >
+                      Start new registration
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate>

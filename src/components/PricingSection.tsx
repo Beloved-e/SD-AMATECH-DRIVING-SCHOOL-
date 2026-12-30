@@ -48,7 +48,7 @@ export function PricingSection({
   const activeBase = PRICE_LIST.find((item) => item.id === selectedBaseId);
 
   return (
-    <section id="pricing" className="border-b border-[#E0D9D2] bg-[#F2EFEA] py-16 sm:py-20 lg:py-24">
+    <section id="pricing" className="scroll-mt-20 border-b border-[#E0D9D2] bg-[#F2EFEA] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-5 border-b border-[#E0D9D2] pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
